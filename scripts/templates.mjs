@@ -247,6 +247,7 @@ ${schemaTag}
 <header class="topbar">
   <a class="brand" href="/">GLP-1 <strong>Strength Coach</strong></a>
   <nav aria-label="Main">
+   <a href="/shop.html" style="font-weight:600;color:var(--accent)">Shop</a>
   <a href="/">Home</a>
   <a href="/coach.html" style="color:var(--accent);font-weight:600">Coach</a>
   <a href="/exercises/">Exercises</a>

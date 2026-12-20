@@ -142,6 +142,12 @@ for (const r of rows) {
   ];
 
   let body = renderBody(r, c);
+const promo = `<div class="promo-cta">
+  <h3>Get the Full 12-Week Protocol</h3>
+  <p>This page is a single tool. The complete system—color-coded rules, protein anchors, and the 12-week timeline—lives in the printable workbook.</p>
+  <a href="https://payhip.com/b/BhaOw" class="btn-promo">Get the Workbook ($27) →</a>
+</div>`;
+body = body.replace('</article>', promo + '\n</article>');
   body = body.replace('</h1>', '</h1>\n' + heroHtml(r.slug));
 
   const html = shell({ title: makeTitle(r), description: makeDescription(r), canonical: `${SITE_URL}/${folder}/${r.slug}/`, asOf: r.last_checked, robots: r.auditing_status === 'UNVERIFIED-DRAFT' ? 'noindex,nofollow' : 'index,follow', body, schema, dna });
@@ -200,4 +206,40 @@ const coachData = rows.map(r => ({
   deload_variant: r.deload_variant
 }));
 writeFileSync(path.join(OUT, 'matrix.json'), JSON.stringify(coachData, null, 2));
+function writeShopPage() {
+  const body = `<article>
+    <div class="shop-hero">
+      <img src="/images/product-cover.svg" alt="The 12-Week Muscle-First Protocol Cover">
+      <h1>The 12-Week Muscle-First Protocol</h1>
+      <p class="lede">Strength training that respects your medication. A printable, visual plan for adults over 50 on GLP-1s.</p>
+      <div class="price-tag">$27</div>
+      <a href="https://payhip.com/b/BhaOw" class="btn-promo" style="font-size:1.2rem;padding:1rem 2rem">Get Instant Access →</a>
+    </div>
+    <section class="features">
+      <h2>What is inside?</h2>
+      <ul>
+        <li><strong>The Traffic-Light System:</strong> Wake up, check your energy (1-5), and follow the color. Green = Go, Amber = Modify, Red = Rest.</li>
+        <li><strong>Protein Anchors:</strong> A cheat sheet for hitting protein goals when you can only eat small portions.</li>
+        <li><strong>Rough-Day Playbooks:</strong> Specific instructions for nausea days, injection fatigue, and early satiety.</li>
+        <li><strong>The Phase Timeline:</strong> A 12-week roadmap that aligns your training intensity with your medication schedule.</li>
+        <li><strong>Printable Log:</strong> One page to track your entire 3-month journey.</li>
+      </ul>
+      <h2>Who is this for?</h2>
+      <p>Adults 50+ who want to build strength and independence while on weight-loss medication.</p>
+      <h2>Format</h2>
+      <p>High-quality PDF (10 pages). Designed to be printed on standard A4/Letter paper and stuck on your fridge.</p>
+    </section>
+  </article>`;
+  writeFileSync(path.join(OUT, 'shop.html'), shell({
+    title: `Shop — ${dna.siteName}`,
+    description: 'The 12-Week Muscle-First Protocol: A printable strength training workbook for adults on GLP-1 medications.',
+    canonical: `${SITE_URL}/shop.html`,
+    asOf: '2026-01-01',
+    robots: 'index,follow',
+    body,
+    schema: { "@context": "https://schema.org", "@type": "Product", "name": "The 12-Week Muscle-First Protocol", "description": "Printable strength training workbook for adults on GLP-1s.", "offers": { "@type": "Offer", "price": "27.00", "priceCurrency": "USD" } },
+    dna
+  }));
+}
+writeShopPage();
 console.log('🎉 Done. Refresh http://localhost:8899');
